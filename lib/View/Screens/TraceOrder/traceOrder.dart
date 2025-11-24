@@ -1,0 +1,275 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart';
+import 'package:get/get.dart';
+import 'package:nextshop/View/Screens/ChatRoom/chatRoom.dart';
+import 'package:nextshop/constants/colors.dart';
+class Traceorder extends StatefulWidget {
+  const Traceorder({super.key});
+
+  @override
+  State<Traceorder> createState() => _TraceorderState();
+}
+
+class _TraceorderState extends State<Traceorder> {
+  _callNumber() async{
+    const number = '08592119XXXX'; //set the number here
+    await FlutterPhoneDirectCaller.callNumber(number);
+  }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Stack(
+        children: [
+          Container(
+            height: MediaQuery.of(context).size.height,
+            width: MediaQuery.of(context).size.width,
+            decoration: BoxDecoration(
+              color: background.value,
+
+            ),
+            child: Image.asset("assets/images/map.png",fit: BoxFit.fill,),
+          ),
+          Positioned(child:
+          SafeArea(
+            child: Container(
+              height: MediaQuery.of(context).size.height,
+              width: MediaQuery.of(context).size.width,
+              decoration: BoxDecoration(
+
+
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 18.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(top: 24,bottom: 20),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          InkWell(
+                            onTap: () {
+                              Navigator.pop(context);
+                            },
+                            child: Container(
+                              height: 40,
+                              width: 40,
+                              decoration: BoxDecoration(
+                                  color: lightGrey.value, shape: BoxShape.circle),
+                              child: Icon(
+                                Icons.arrow_back,
+                                color: grey3.value,
+                              ),
+                            ),
+                          ),
+                          Text("Trace Your Order",
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontFamily: "Nunito Sans",
+                                fontWeight: FontWeight.w600,
+                                color: darkGrey.value,
+                              )),
+                          SizedBox(
+                            width: 40,
+                          )
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      height: 24,
+                    ),
+                    Image.asset("assets/images/ordertracing.png"),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 18.0),
+                      child: Container(
+                        height: 250,
+                        width: MediaQuery.of(context).size.width,
+                        padding: EdgeInsets.all(24),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Color(0xffE07A5F),
+                              Color(0xffF25328)
+                            ],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter
+                          ),
+                          borderRadius: BorderRadius.circular(16)
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Container(
+                              height: 96,
+                              width: MediaQuery.of(context).size.width,
+                              padding: EdgeInsets.all(10),
+
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(16),
+                                color: Color(0xffF5F5F5).withOpacity(0.3)
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    height: 64,
+                                    width: 64,
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(8),
+                                        color: Color(0xffF5F5F5).withOpacity(0.3)
+                                    ),
+                                    child: Image.asset("assets/images/userImage.png",fit: BoxFit.fill,),
+                                  ),
+                                  SizedBox(width: 8,),
+                                Expanded(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [  Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          width:110,
+                                          child: Text("Herbert Lucas",
+                                              textAlign: TextAlign.start,
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                fontSize: 20,
+                                                fontFamily: "Nunito Sans",
+                                                fontWeight: FontWeight.w600,
+                                                color: background.value,
+                                              )),
+                                        ),
+                                        Text("Delivery Boy",
+                                            textAlign: TextAlign.center,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              fontFamily: "Nunito Sans",
+                                              fontWeight: FontWeight.w400,
+                                              color: background.value,
+                                            )),
+                                      ],
+                                    ),
+                                     Row(
+                                       children: [
+                                         InkWell(
+                                           onTap: (){
+                                             Get.to(()=>ChatRoom(),transition: Transition.rightToLeftWithFade);
+                                           },
+                                           child: Container(
+                                             height: 32,
+                                             width: 32,
+                                             padding: EdgeInsets.all(8),
+                                             decoration: BoxDecoration(
+                                                 borderRadius: BorderRadius.circular(8),
+                                                 color: darkGrey.value
+                                             ),
+                                             child: Image.asset("assets/images/messageIcon.png"),
+
+
+
+                                           ),
+                                         ),
+                                         SizedBox(width: 8,),
+
+                                         InkWell(
+                                           onTap: (){
+                                             _callNumber();
+
+
+                                           },
+                                           child: Container(
+                                             height: 32,
+                                             width: 32,
+                                             padding: EdgeInsets.all(8),
+                                             decoration: BoxDecoration(
+                                                 borderRadius: BorderRadius.circular(8),
+                                                 color: darkGrey.value
+                                             ),
+                                             child: Image.asset("assets/images/phone.png"),
+                                           ),
+                                         )
+                                       ],
+                                     )
+                                    ],
+                                  ),
+                                )
+                                ],
+                              ),
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  height: 16,
+                                    width: 12,
+
+                                    child: Image.asset("assets/images/location.png")),
+                                SizedBox(width: 10,),
+                                Expanded(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Flexible(
+                                        child: Text("8502 Preston Rd. Inglewood, Maine 98380",
+                                            textAlign: TextAlign.start,
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                              fontFamily: "Nunito Sans",
+                                              fontWeight: FontWeight.w400,
+                                              color: background.value,
+                                            )),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Container(
+                              height: 42,
+                              width: MediaQuery.of(context).size.width,
+                              padding: EdgeInsets.symmetric(horizontal: 10),
+                              decoration: BoxDecoration(
+                                color: darkGrey.value,
+                                borderRadius: BorderRadius.circular(8)
+                              ),
+                              child:
+                              Center(
+                                child: Text("Your order will be delivered within 4 hours.",
+                                    textAlign: TextAlign.start,
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontFamily: "Nunito Sans",
+                                      fontWeight: FontWeight.w400,
+                                      color: background.value,
+                                    )),
+                              ),
+                            )
+
+
+                          ],
+                        ),
+                      ),
+                    )
+
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          )
+        ],
+      ),
+    );
+  }
+}
