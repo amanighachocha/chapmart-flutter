@@ -10,23 +10,21 @@ class InputFields extends StatelessWidget {
   final String headerText;
   final String hintText;
 
-  final  TextEditingController? textController;
+  final TextEditingController? textController;
 
   final Widget? suffixIcon;
-  final Function? onChange;
+  final Function(String? value)? onChange;
   final TextInputType? inputType;
   final Widget? prefixIcon;
   final int? maxlines;
 
   InputFields(
       {Key? key,
-        this.maxlines,
+      this.maxlines,
       this.prefixIcon,
       required this.headerText,
       required this.hintText,
-
       this.textController,
-
       this.suffixIcon,
       this.inputType,
       required this.onChange})
@@ -52,13 +50,11 @@ class InputFields extends StatelessWidget {
         //   ),
         // ),
         TextField(
-
           textInputAction: TextInputAction.next,
-          maxLines: maxlines??1,
+          maxLines: maxlines ?? 1,
           cursorColor: primaryColor.value,
           cursorHeight: 20,
           controller: textController,
-
           keyboardType: inputType ?? TextInputType.text,
           inputFormatters: [
             inputType == null
@@ -66,6 +62,7 @@ class InputFields extends StatelessWidget {
                     headerText.contains('Name') ? 18 : 50)
                 : FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,10}'))
           ],
+          onChanged: onChange,
           style: TextStyle(
               fontWeight: FontWeight.w600,
               letterSpacing: 1,
@@ -73,7 +70,7 @@ class InputFields extends StatelessWidget {
               fontFamily: 'Nunito Sans',
               color: Color(0xff2D2E4A)),
           decoration: InputDecoration(
-            suffixIcon: suffixIcon??suffixIcon,
+            suffixIcon: suffixIcon ?? suffixIcon,
             focusColor: hintColor.value,
 
             labelStyle: TextStyle(
@@ -82,7 +79,7 @@ class InputFields extends StatelessWidget {
                 fontSize: 16,
                 fontFamily: 'Nunito Sans',
                 color: Color(0xff2D2E4A)),
-            prefixIcon: prefixIcon??prefixIcon,
+            prefixIcon: prefixIcon ?? prefixIcon,
             // prefixIcon: prefixIcon,
             contentPadding: EdgeInsets.symmetric(vertical: 15, horizontal: 20),
             hintStyle: TextStyle(
@@ -110,7 +107,6 @@ class InputFields extends StatelessWidget {
               borderSide: BorderSide(color: primaryColor.value, width: 1),
               borderRadius: BorderRadius.circular(16),
             ),
-
           ),
         )
       ],
@@ -123,17 +119,16 @@ class InputFieldPassword extends StatefulWidget {
   final String? hintText;
   final TextEditingController? textController;
 
-  final Function? onChange;
-  final  String? svg;
-  final  Widget? prefixIcon;
+  final Function(String? value)? onChange;
+  final String? svg;
+  final Widget? prefixIcon;
 
   InputFieldPassword({
     Key? key,
-     this.headerText,
-     this.hintText,
-     this.textController,
+    this.headerText,
+    this.hintText,
+    this.textController,
     required this.onChange,
-
     this.prefixIcon,
     this.svg,
   }) : super(key: key);
@@ -157,9 +152,8 @@ class _InputFieldPasswordState extends State<InputFieldPassword> {
             cursorColor: primaryColor.value,
             cursorHeight: 20,
             textInputAction: TextInputAction.next,
-
             onChanged: (val) {
-              widget.onChange?.call();
+              widget.onChange?.call(val);
             },
             style: TextStyle(
                 letterSpacing: 1.44,
@@ -233,9 +227,9 @@ class InputFieldsWithSeparateIcon extends StatelessWidget {
   final appController = Get.find<AppController>();
   final String headerText;
   final String hintText;
- final bool? hasHeader;
+  final bool? hasHeader;
   final TextEditingController? textController;
- final bool? isEditable = true;
+  final bool? isEditable = true;
   final Widget? suffixIcon;
   final Function? onChange;
   final String? svg;
@@ -247,7 +241,6 @@ class InputFieldsWithSeparateIcon extends StatelessWidget {
       required this.hintText,
       required this.hasHeader,
       this.textController,
-
       this.suffixIcon,
       this.svg,
       this.inputType,
@@ -289,7 +282,6 @@ class InputFieldsWithSeparateIcon extends StatelessWidget {
                 child: Center(
                   child: SvgPicture.asset(
                     'assets/svgs/$svg.svg',
-
                   ),
                 ),
               ),

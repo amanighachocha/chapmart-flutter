@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nextshop/Utils/debugger_print.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:nextshop/repositories/userRepository.dart';
 import 'package:nextshop/models/authEntity.dart';
@@ -23,7 +24,8 @@ class AuthService extends ChangeNotifier {
 
   Future<bool> loginUser(String email, String password) async {
     try {
-      final AuthEntity? auth = await userRepository.authenticate(email, password);
+      final AuthEntity? auth =
+          await userRepository.authenticate(email, password);
       if (auth != null) {
         final prefs = await _prefsInstance;
 
@@ -38,7 +40,8 @@ class AuthService extends ChangeNotifier {
         prefs.setString('authCreatedAt', auth.user!.createdAt!);
         prefs.setString('authUpdatedAt', auth.user!.updatedAt!);
         prefs.setString('authAvatarUrl', Util.userAvatar(auth.user));
-        prefs.setString('authAccountBalance', Util.currencyFormat(auth.user!.accountBalance!));
+        prefs.setString('authAccountBalance',
+            Util.currencyFormat(auth.user!.accountBalance!));
         prefs.setString('authCurrency', auth.user!.currency!);
         prefs.setBool('isLoggedIn', true);
         print(getUsername());
@@ -48,6 +51,7 @@ class AuthService extends ChangeNotifier {
         return false;
       }
     } catch (e) {
+      debuggerPrint("Error: ${e.toString()}");
       return false;
     }
   }
@@ -77,7 +81,8 @@ class AuthService extends ChangeNotifier {
 
   Future<String> getFullName() async {
     final prefs = await _prefsInstance;
-    return '${prefs.getString('authFirstName')} ${prefs.getString('authLastName')}' ?? 'User';
+    return '${prefs.getString('authFirstName')} ${prefs.getString('authLastName')}' ??
+        'User';
   }
 
   Future<String> getId() async {
